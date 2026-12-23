@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { createBrowserRouter, Navigate } from "react-router";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 
 import { ShopLayout } from "./shop/layouts/ShopLayout";
 import { HomePage } from "./shop/pages/home/HomePage";
@@ -14,7 +14,7 @@ import { AdminProductPage } from "./admin/layouts/pages/product/AdminProductPage
 const AuthLayout = lazy(() => import('./auth/layouts/AuthLayout'));
 const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout'));
 
-export const appRouter = createBrowserRouter([
+const appRouter = createBrowserRouter([
   // Main Routes
   {
     path: '/',
@@ -78,4 +78,10 @@ export const appRouter = createBrowserRouter([
     path: '*',
     element: <Navigate to="/" />
   }
-])
+]);
+
+export const AppRouter = () => {
+  return (
+    <RouterProvider router={ appRouter } />
+  )
+}
