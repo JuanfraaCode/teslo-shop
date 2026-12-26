@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Search, ShoppingBag, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 
 export const CustomHeader = () => {
   const [cartCount] = useState(3);
@@ -39,18 +39,18 @@ export const CustomHeader = () => {
 
           {/* Navigation - Desktop */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-              Camisetas
-            </a>
-            <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-              Sudaderas
-            </a>
-            <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-              Chaquetas
-            </a>
-            <a href="#" className="text-sm font-medium transition-colors hover:text-primary">
-              Accesorios
-            </a>
+            <Link to="/" className="text-sm font-medium transition-colors hover:text-primary">
+              Todos
+            </Link>
+            <Link to="/gender/men" className="text-sm font-medium transition-colors hover:text-primary">
+              Hombres
+            </Link>
+            <Link to="/gender/women" className="text-sm font-medium transition-colors hover:text-primary">
+              Mujeres
+            </Link>
+            <Link to="/gender/kid" className="text-sm font-medium transition-colors hover:text-primary">
+              Niños
+            </Link>
           </nav>
 
           {/* Search and Cart */}
