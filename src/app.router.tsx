@@ -10,6 +10,7 @@ import { RegisterPage } from "./auth/pages/register/RegisterPage";
 import { DashboardPage } from "./admin/layouts/pages/dashboard/DashboardPage";
 import { AdminProductsPage } from "./admin/layouts/pages/products/AdminProductsPage";
 import { AdminProductPage } from "./admin/layouts/pages/product/AdminProductPage";
+import { GenderPage } from "./shop/pages/gender/GenderPage";
 
 const AuthLayout = lazy(() => import('./auth/layouts/AuthLayout'));
 const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout'));
@@ -30,7 +31,7 @@ const appRouter = createBrowserRouter([
       },
       {
         path:'gender/:gender',
-        element: <ProductPage />
+        element: <GenderPage />
       },
     ],
   },
