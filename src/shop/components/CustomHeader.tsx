@@ -1,12 +1,11 @@
-import { useRef, useState, type KeyboardEvent } from "react";
-import { Search, ShoppingBag, Menu } from "lucide-react";
+import { useRef, type KeyboardEvent } from "react";
+import { Search, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useParams, useSearchParams } from "react-router";
 import { cn } from "cn";
 
 export const CustomHeader = () => {
-  const [cartCount] = useState(3);
   const [ searchParams, setSearchParams] = useSearchParams();
   const { gender } = useParams();
 
