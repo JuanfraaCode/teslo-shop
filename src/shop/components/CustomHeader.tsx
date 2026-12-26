@@ -85,12 +85,17 @@ export const CustomHeader = () => {
               <Search className="h-5 w-5" />
             </Button>
             
-            <Button variant="ghost" size="icon" className="relative">
-              <ShoppingBag className="h-5 w-5" />
-              {cartCount > 0 && <span className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">
-                  {cartCount}
-                </span>}
-            </Button>
+            <Link to='auth/login'>
+              <Button variant='default' size='sm' className="ml-2">
+                Login
+              </Button>
+            </Link>
+
+            <Link to='/admin'>
+              <Button variant='destructive' size='sm' className="ml-2">
+                Admin
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
