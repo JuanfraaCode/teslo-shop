@@ -14,10 +14,14 @@ export const FilterSidebar = () => {
   const handleSizeChanged = (size: string) => {
     const newSizes = currentSizes.includes(size) 
       ? currentSizes.filter( s => s !== size)
-      : [... currentSizes, size]
+      : [... currentSizes, size];
 
-    searchParams.set('page', '1');
+    if (newSizes.length > 0) {
     searchParams.set('sizes', newSizes.join(','));
+  } else {
+    searchParams.delete('sizes');
+  }
+    searchParams.set('page', '1');
     setSearchParams(searchParams);
   };
   
