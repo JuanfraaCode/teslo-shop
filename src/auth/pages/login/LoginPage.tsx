@@ -1,17 +1,19 @@
 import { Link, useNavigate } from "react-router";
 import { useState, type SubmitEvent } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CustomLogo } from "@/components/custom/CustomLogo";
-import { loginAction } from "@/auth/actions/login.action";
-import { toast } from "sonner";
+import { useAuthStore } from "@/auth/store/auth.store";
 
 export const LoginPage = () => {
 
   const navigate = useNavigate();
+  const { login } = useAuthStore();
+
   const [isPosting, setIsPosting] = useState(false);
 
   const handleLogin = async( event: SubmitEvent<HTMLFormElement>) => {
@@ -21,15 +23,14 @@ export const LoginPage = () => {
     const formData = new FormData(event.currentTarget);
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
+    
+    const isValid = await login(email, password);
 
-    try {
-      const data = await loginAction(email, password);
-      localStorage.setItem('token', data.token);
-      console.log('re-direCcionando al home');
+    if( isValid ) {
       navigate('/');
-    } catch (error) {
-      toast.error('Correo y/o contraseña no valdios');
+      return;
     }
+    toast.error('Correo y/o contraseña no valdios');
     setIsPosting(false);
 
   }
