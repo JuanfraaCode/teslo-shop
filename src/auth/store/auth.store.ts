@@ -2,20 +2,27 @@ import type { User } from '@/interfaces/user.interface';
 import { create } from 'zustand'
 import { loginAction } from '../actions/login.action';
 
+type AuthStatus = 'authenticated' | 'not-authenticated' | 'checking';
+
 type AuthState = {
   // Properties
-  user: User | null,
-  token: string | null,
+  user: User | null;
+  token: string | null;
+  authStatus: AuthStatus;
+
   // Getters
+  // isAdmin: boolean;
 
   // Actions
   login: (email: string, password: string) => Promise<boolean>
+  logout: () => void;
 };
 
 export const useAuthStore = create<AuthState>()((set) => ({
   // Implementación del Store
     user: null,
     token: null,
+    authStatus: 'checking',
 
 
   // Actions
@@ -35,5 +42,10 @@ export const useAuthStore = create<AuthState>()((set) => ({
         
     }
     return true;
-  }
+  },
+
+  logout: () => {
+    localStorage.removeItem('token');
+    set({ user: null, token: null});
+  },
 }))
